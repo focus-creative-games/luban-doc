@@ -22,7 +22,8 @@ sidebar_position: 2
 | gdscript-json | GDScript |
 | javascript-bin / javascript-json | JS |
 | typescript-bin / typescript-json / typescript-protobuf | TS |
-| rust-bin / rust-json | Rust |
+| rust-bin | Rust 读取二进制数据。用 [`rust-bin.runtimeCratePath`](./cascading-options) 配置 `luban_lib` 依赖路径。 |
+| rust-json | Rust 通过 `serde_json` 读取 JSON 数据。 |
 | php-json | PHP |
 | dart-json | Dart |
 | protobuf2 / protobuf3 | 生成 .proto schema |

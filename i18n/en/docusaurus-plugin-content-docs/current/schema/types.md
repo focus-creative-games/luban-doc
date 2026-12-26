@@ -11,11 +11,20 @@ Types appear in bean field `type`, Excel `##type` rows, or validator tags. This 
 | Type | Description | Sample data |
 |------|------|------------|
 | bool | Case-insensitive | `true` / `false` / `0` / `1` / `是` / `否` |
-| byte / short / int / long | Integers | `1001` |
+| byte / short / int | Integers | `1001` |
+| long / int64 | Long integer (see range below) | `1001` |
 | float / double | Floating point | `1.5` |
 | string | String | `hello`; empty string fill `""` |
 | text | Sugar for `string#text=1` | Localization key; validity is checked |
 | datetime | Exported as UTC seconds (long) | `2024-01-01 12:00:00` |
+
+### Long integers
+
+`long` (alias `int64`) accepts integers from `-9007199254740991` to `9007199254740991`, inclusive. This is the safe integer range of an IEEE 754 double. JSON exports use numbers.
+
+Luban rejects out-of-range values when it reads the data source, regardless of the export format. To check the data when generating only code, pass `-f` to force data loading.
+
+The `bigint` schema type has been removed. Replace `bigint` with `long` in existing schemas after checking that all values fit this range.
 
 ## Custom types
 

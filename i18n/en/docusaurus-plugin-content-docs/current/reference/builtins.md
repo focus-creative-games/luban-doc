@@ -22,7 +22,8 @@ sidebar_position: 2
 | gdscript-json | GDScript |
 | javascript-bin / javascript-json | JS |
 | typescript-bin / typescript-json / typescript-protobuf | TS |
-| rust-bin / rust-json | Rust |
+| rust-bin | Rust binary reader. Configure the `luban_lib` dependency with [`rust-bin.runtimeCratePath`](./cascading-options). |
+| rust-json | Rust JSON reader using `serde_json`. |
 | php-json | PHP |
 | dart-json | Dart |
 | protobuf2 / protobuf3 | Generate .proto schema |

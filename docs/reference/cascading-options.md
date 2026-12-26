@@ -38,6 +38,7 @@ Pipeline 中各模块的扩展参数统一通过 `-x key=value`（`--xargs`）�
 | `{dataTarget}.fileExt` | 输出数据文件后缀 | 扩展名 | `-x bin.fileExt=bytes` |
 | `{codeTarget\|dataTarget}.fileEncoding` | 输出文件字符编码 | 如 `gb2312`、`utf-8` | `-x lua.fileEncoding=gb2312` |
 | `forceLoadDatas` | 无 dataTarget 时也加载数据（与 `-f` 等价） | `1`/`true` | `-x forceLoadDatas=1` |
+| `rust-bin.runtimeCratePath` | `rust-bin` 使用的 `luban_lib` crate 目录 | 默认 `../../luban_lib`。Cargo 以生成的 crate 的 `Cargo.toml` 所在目录为基准解析相对路径。 | `-x rust-bin.runtimeCratePath=../../../luban_lib` |
 | `lubanGoModule` | Go 生成代码的 module 路径 | Go module 名 | `-x lubanGoModule=demo/luban` |
 
 :::note
