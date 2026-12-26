@@ -14,7 +14,7 @@ sidebar_position: 1
 |------|------|
 | 破坏性 | `--validationFailAsError` → `--strict` |
 | 诊断 | 统一 `LubanException` + 中英消息目录；`--locale`；`--errorFormat json` |
-| AI | 官方 Skills、`schema-json`、`Luban.Agent`、`Luban.Mcp` |
+| AI | 官方 Skills、`schema-json`、`Luban.Agent` |
 | 架构 | `PipelineScope`（按次运行的 ambient 上下文，支持并发 code target） |
 | 版本号 | 主版本升至 **5.0.0** |
 
@@ -65,17 +65,17 @@ dotnet Luban.dll ... --strict
 | `ai/skills/*` | 官方 Agent Skills（加表、schema、排错等） | [Skills](../ai/skills) |
 | `-c schema-json` | 导出机器可读 schema（通常不加载数据） | [schema-json](../ai/schema-json) |
 | `Luban.Agent` | 独立 CLI：`validate` / `schema` / `list-tables` / `describe` / `capabilities`，stdout 为 JSON | [Agent CLI](../ai/agent-cli) |
-| `Luban.Mcp` | stdio MCP Server（查询走 Agent，生成走主 `Luban.dll`） | [MCP](../ai/mcp) |
+
+AI 接入统一通过 Agent CLI。`help`、`request-schema`、`response-schema` 和 `capabilities` 无须项目配置即可发现命令及其参数与输出约定。
 
 总览见 [AI 支持](../ai/overview)。
 
 ### 示例工程构建
 
-`luban_examples/Tools/build-luban.bat`（及 `.sh`）一次编译三个目录：
+`luban_examples/Tools/build-luban.bat`（及 `.sh`）一次编译两个目录：
 
 - `Tools/Luban`
 - `Tools/Luban.Agent`
-- `Tools/Luban.Mcp`
 
 见 [安装与获取工具](../guide/install)。
 
@@ -99,8 +99,8 @@ dotnet Luban.dll ... --strict
 | `405c5a2` | `PipelineScope`；并发 code target |
 | `a8f527f` | 版本号 5.0.0 |
 | `7ff057f` | 模板缩进规范化 |
-| `d7cf6ee` | Skills、`schema-json`、`--errorFormat json`、`Luban.Mcp` |
-| `5498ae5` | 抽出 `Luban.Agent`；MCP 查询改走 Agent |
+| `d7cf6ee` | Skills、`schema-json`、`--errorFormat json` |
+| `5498ae5` | 抽出 `Luban.Agent` |
 
 ## 相关链接
 

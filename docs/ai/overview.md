@@ -12,15 +12,13 @@ Luban 为 AI Agent / IDE 提供多层能力，可按需组合：
 | 速查 / llms.txt | 短上下文与站点索引 | [速查](./cheat-sheet)、站点根 `/llms.txt` |
 | Luban.Agent | 校验、数据/Schema 查询、定位、引用、Diff 和预览（JSON stdout） | [Agent CLI](./agent-cli)、[变更工作流](./workflows) |
 | schema-json + errorFormat | 主生成器侧机器可读输出 | [schema-json](./schema-json) |
-| MCP | IDE 里调工具 + 搜文档 | [Luban MCP](./mcp) |
 
-三个可执行入口职责不同：
+两个可执行入口职责不同：
 
 | 程序 | 目录（示例工程构建后） | 用途 |
 |------|------------------------|------|
 | `Luban` | `luban_examples/Tools/Luban` | 主生成器（代码 / 数据） |
 | `Luban.Agent` | `luban_examples/Tools/Luban.Agent` | 查询、校验、预览与文本记录修改 |
-| `Luban.Mcp` | `luban_examples/Tools/Luban.Mcp` | MCP Server（进程外调 Agent + 主 CLI） |
 
 ## 原则
 
@@ -33,7 +31,7 @@ Luban 为 AI Agent / IDE 提供多层能力，可按需组合：
 
 1. 读本页与 [速查](./cheat-sheet)。
 2. 把仓库 `ai/skills/` 下需要的 skill 复制到项目 `.cursor/skills/`。
-3. 用示例工程脚本一次性编译三个工具（需与 `luban` 源码仓库并列）：
+3. 用示例工程脚本一次性编译两个工具（需与 `luban` 源码仓库并列）：
 
 ```bash
 # Windows
@@ -43,6 +41,6 @@ luban_examples/Tools/build-luban.bat
 luban_examples/Tools/build-luban.sh
 ```
 
-产出目录：`Tools/Luban`、`Tools/Luban.Agent`、`Tools/Luban.Mcp`。
+产出目录：`Tools/Luban`、`Tools/Luban.Agent`。
 
-4. 查询与校验用 [Luban.Agent](./agent-cli)；IDE 集成配置 [MCP](./mcp)。
+4. 查询与校验用 [Luban.Agent](./agent-cli)；先运行 `help` 和 `request-schema` 发现命令及参数。

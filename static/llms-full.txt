@@ -62,7 +62,6 @@ This file expands llms.txt with more pages useful for retrieval.
 - /docs/ai/skills
 - /docs/ai/agent-cli
 - /docs/ai/workflows
-- /docs/ai/mcp
 - /docs/ai/schema-json
 
 ## Reference

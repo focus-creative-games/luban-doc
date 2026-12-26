@@ -32,6 +32,6 @@ ai/skills/luban-runtime-load   →  .cursor/skills/luban-runtime-load/
 | `luban-validator` | 写引用/范围等校验 |
 | `luban-runtime-load` | 运行时 Tables 加载 |
 
-## 与 MCP / Agent 配合
+## 与 Agent CLI 配合
 
-Skill 负责「怎么做」；[Agent CLI](./agent-cli) 负责查询与校验；[MCP](./mcp) 把上述能力接到 IDE。三者可一起用。构建见 [安装](../guide/install) 中的 `build-luban` 说明。
+Skill 负责「怎么做」；[Agent CLI](./agent-cli) 负责查询与校验。Agent 可直接执行 CLI 调用这些能力。构建见 [安装](../guide/install) 中的 `build-luban` 说明。

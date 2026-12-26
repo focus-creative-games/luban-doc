@@ -137,8 +137,7 @@ and new SHA-256 content hashes for detecting source content changes.
 Results include the semantic preview, original/candidate validation, file list,
 `dryRun`, `noChanges` and `applied`. `commitState` distinguishes `notStarted`, `committed`,
 `rolledBack` and `rollbackIncomplete`; the last sets `recoveryRequired: true`.
-MCP cancellation signals the child before commit rather than killing an active writer;
-once file replacement starts, the batch is allowed to finish. The operation never generates runtime outputs.
+Allow the CLI process to finish once file replacement starts. The operation never generates runtime outputs.
 Field-invalid data can be repaired if the initial records still parse and index;
 initial parse/duplicate-index failures must be corrected before record selection.
 
@@ -147,6 +146,6 @@ dotnet Luban.Agent.dll edit --conf luban.conf --profile ci --changesFile edits.j
 dotnet Luban.Agent.dll edit --conf luban.conf --profile ci --changesFile edits.json
 ```
 
-The equivalent MCP tool is `edit_records`, with `edits` and optional `editOptions`.
+Use structured stdin requests with `edits` and optional `editOptions`.
 A normal call saves; set `editOptions.dryRun: true` to validate and plan without saving.
 See [Agent CLI](./agent-cli#record-writes-to-text-inputs) for structured requests.

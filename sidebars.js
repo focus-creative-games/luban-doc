@@ -169,7 +169,7 @@ const sidebars = {
         type: 'generated-index',
         slug: '/ai',
         title: 'AI 支持',
-        description: 'Skills、llms.txt、schema-json、可解析报错与 MCP。',
+        description: 'Skills、llms.txt、schema-json、可解析报错与 Agent CLI。',
       },
       items: [
         'ai/overview',
@@ -178,7 +178,6 @@ const sidebars = {
         'ai/agent-cli',
         'ai/schema-json',
         'ai/workflows',
-        'ai/mcp',
       ],
     },
     {

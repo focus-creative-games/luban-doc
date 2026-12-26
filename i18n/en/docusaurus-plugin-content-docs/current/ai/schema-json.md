@@ -105,4 +105,4 @@ Custom validators should use `DataValidatorContext.Fail` for details. Legacy
 `LogValidatorFail` produces a generic custom-rule failure; arbitrary logger messages
 cannot be reconstructed into full diagnostics.
 
-See [Agent CLI](./agent-cli), [MCP](./mcp) and [change workflows](./workflows).
+See [Agent CLI](./agent-cli) and [change workflows](./workflows).

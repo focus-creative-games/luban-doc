@@ -21,7 +21,7 @@ luban_examples/Tools/build-luban.bat
 luban_examples/Tools/build-luban.sh
 ```
 
-产物在 `luban_examples/Tools/Luban.Agent/`（同脚本还会生成 `Tools/Luban` 与 `Tools/Luban.Mcp`）。
+产物在 `luban_examples/Tools/Luban.Agent/`（同脚本还会生成 `Tools/Luban`）。
 
 也可单独编译源码：
 
@@ -44,6 +44,36 @@ dotnet Tools/Luban.Agent/Luban.Agent.dll validate --conf luban.conf -t all
 ```
 
 也支持 `--mode list-tables` 写法。
+
+## 命令发现与自描述
+
+以下命令不需要 `luban.conf`，可在读取项目之前调用：
+
+```bash
+dotnet Luban.Agent.dll help
+dotnet Luban.Agent.dll help --name query
+dotnet Luban.Agent.dll request-schema --name edit
+dotnet Luban.Agent.dll response-schema
+dotnet Luban.Agent.dll capabilities
+```
+
+无参数、`--help`、`-h` 与 `query --help` 也返回成功的 JSON 帮助。
+`help` 列出每个命令的用途、参数名称/短名/类型/说明、必需的请求字段、
+stdin 请求示例及是否写入源文件。`edit` 是唯一会保存配置源文件的命令；
+先用 `--dryRun` 或 `editOptions.dryRun` 检查候选结果。
+
+`request-schema` 返回 JSON Schema draft 2020-12；使用 `--name` 获取一个命令的 Schema，
+省略时返回全部命令的联合 Schema。它描述嵌套参数、允许字段、操作枚举、分页上限和变更数量限制。
+Schema 描述请求结构，表名、索引、字段类型和引用等项目约束仍由运行时校验。
+`response-schema` 描述共享的 `AgentResult` 输出外层；`result` 随命令变化，见帮助中的 `resultShape`。
+
+这些命令的 stdout 仍然是 `AgentResult`，Schema 位于 **`result`** 中；
+把 Schema 交给校验器前先提取该字段。错误也通过同一外层返回，退出码见下表。
+`capabilities` 公布工具版本、命令目录版本、格式版本、功能限制和退出码，供调用方检查兼容性。
+
+复杂请求通过 `--requestStdin` 传入，避免命令行转义；该开关必须单独使用。
+未知字段、错误类型或不适用于当前命令的请求字段会返回用法错误（退出码 3）。
+代码/数据生成继续调用主 `Luban.dll --conf luban.conf --profile ci --strict --errorFormat json`。
 
 ## 数据查询与来源定位
 
@@ -72,7 +102,7 @@ dotnet Tools/Luban.Agent/Luban.Agent.dll references --conf luban.conf -t all --t
 }
 ```
 
-将请求 JSON 送入 `dotnet Luban.Agent.dll --requestStdin`。该参数须单独使用；MCP 使用这种方式传递请求，避免命令行引号和长度限制。
+将请求 JSON 送入 `dotnet Luban.Agent.dll --requestStdin`。该参数须单独使用，Agent 与脚本可使用这种方式传递请求，避免命令行引号和长度限制。
 
 - 字段路径采用 JSON Pointer：`/name`、`/rewards/0/count`；空字符串表示整条记录。属性名中的 `/`、`~` 分别转义为 `~1`、`~0`。
 - 条件支持 `eq`、`ne`、`lt`、`le`、`gt`、`ge`、`contains`、`in`；多个条件同时满足才返回。大小比较用于数值，`contains` 用于字符串或数组，`in` 的条件值必须是数组。
@@ -116,6 +146,7 @@ profile 还支持 `schemaCollector`、`pipeline`、`timeZone`、`outputTables`�
 
 | Mode | 用途 |
 | --- | --- |
+| `help` / `request-schema` / `response-schema` | 命令帮助与请求/输出外层 Schema，无须项目配置 |
 | `capabilities` | 查询支持的功能、版本、操作和限制 |
 | `profiles` | 列出配置中的命名 profile，无须 target |
 | `schema` / `list-tables` / `describe` | 解析后的 Schema、表清单、指定定义；`describe` 必须提供 `--name` |
@@ -141,7 +172,3 @@ Diff、引用与预览的请求格式见 [Agent 变更工作流](./workflows)。
 | 2 | Schema / 配置 |
 | 3 | 用法错误 |
 | 4 | 内部错误 |
-
-## 与 MCP
-
-[Luban.Mcp](./mcp) 通过环境变量 `LUBAN_AGENT_DLL` 调用本工具；生成仍走主 `Luban.dll`（`LUBAN_DLL`）。
