@@ -73,4 +73,58 @@ dotnet Luban.Agent.dll preview --conf luban.conf -t all --changesFile changes.js
 - `impacts`、`totalImpacts`、`impactsTruncated`：指向变化或删除记录的直接显式引用，包括候选引用，不承诺覆盖传递代码/资源影响。
 - `source.proposed=true`：本次拟修改的值，可同时保留应修改的原始文件位置。
 
-修改原文件仍由调用者完成；之后应重新校验再生成。主生成器的 `--strict` 会令校验失败返回非零退出码，但普通校验失败的生成不是事务；不要把退出码视为输出目录已自动回滚。
+可由调用者修改原文件，也可用下节的 `edit` 写回支持的文本来源。之后应重新校验再生成。主生成器的 `--strict` 会令校验失败返回非零退出码，但普通校验失败的生成不是事务；不要把退出码视为输出目录已自动回滚。
+
+## 文本数据源的记录级修改
+
+`edit` 会将修改保存到原始文本数据源，支持 JSON、YML/YAML、XML、CSV、TSV。xlsx、xls 等二进制来源明确拒绝；Lua、Lite、Unity asset 暂无写回适配器。CSV/TSV 要求横向、单行记录，修改字段须为标量；多行/复杂单元格需手动编辑。YAML 的锚点、别名、合并键、自定义 tag、多文档，以及容器重写中不能可靠保留的隐式类型也会拒绝。
+
+先检查候选文件，再保存同一组操作：
+
+```bash
+dotnet Luban.Agent.dll edit --conf luban.conf --profile ci --changesFile edits.json --dryRun
+dotnet Luban.Agent.dll edit --conf luban.conf --profile ci --changesFile edits.json
+```
+
+`edits.json` 沿用 `replace`、`addRecord`、`removeRecord` 数组。字段路径是 JSON Pointer，`checkExpected` 可保护旧值；后续操作可以使用前面操作修改后的键。原文件中的记录位置由加载器记录，因此忽略行/tag 筛选不会导致修改错行。
+
+新增记录可指定 `sourceFile` 和 `sourceSelector`：
+
+```json
+[
+  { "op": "replace", "table": "TbItem", "key": 1001, "path": "/price", "value": 50, "checkExpected": true, "expected": 30 },
+  { "op": "addRecord", "table": "TbItem", "sourceFile": "items/1002.xml", "value": { "id": 1002, "price": 20 } }
+]
+```
+
+实际新增对象须补齐 Schema 的其他必填字段。`sourceFile` 相对于 `dataDir`，也可用绝对路径；必须属于该表已登记的输入。只有一个明确的文件/选择器时可省略；分片文件或同文件多个选择器需要显式指定。XML 等一文件一记录的来源，可在已登记的输入目录中创建新文件。该功能不会自动改表登记或 Schema。
+
+结构化请求使用 `edits` 和可选的 `editOptions`：
+
+```json
+{
+  "mode": "edit",
+  "conf": "/project/luban.conf",
+  "profile": "ci",
+  "edits": [{ "table": "TbItem", "key": 1001, "path": "/price", "value": 50 }],
+  "editOptions": { "dryRun": true }
+}
+```
+
+dry-run 返回 `files[].beforeHash`（SHA-256）。后续保存时，可把文件路径到哈希的映射放入 `editOptions.expectedFileHashes`，防止从预览到保存期间的内容变化；命令行可通过 `--editOptionsJson` 提供相同设置。即使不提供外部哈希，写回也会检查本次加载后的源文件变化。
+
+保存前会生成全部候选文件、执行预览，再用原始加载器重新加载候选内容、编译 Schema、运行校验和必需检查，并核对实际解析结果与请求变化完全一致。校验失败或来源冲突不会开始写入。未知成员、未选择的 variant、别名和 tag 控制信息会保留；JSON/YAML 的结构性修改可能重排所在容器和其中的注释，XML 更换 map 或改变容器长度时会重建该容器。支持 UTF-8 和带 BOM 的 UTF-16，保留 BOM 与换行风格，其他编码会拒绝以避免损坏。
+
+结果返回预览、候选校验证据、变更文件及前后哈希，并明确保存状态：
+
+| 字段/状态 | 含义 |
+| --- | --- |
+| `dryRun=true` | 只验证和计划，不保存 |
+| `noChanges=true` | 没有实际内容变化 |
+| `applied=true` | 全部文件保存成功 |
+| `commitState=notStarted` | 未开始保存，例如 dry-run 或校验失败 |
+| `commitState=committed` | 保存完成 |
+| `commitState=rolledBack` | 普通保存异常，已撤销本批文件替换 |
+| `commitState=rollbackIncomplete` | 并发变化阻止完整回滚，`recoveryRequired=true`，错误中列出恢复备份 |
+
+文件会先暂存，再逐个原子替换；普通 I/O 失败会回滚已经替换的文件。这不是跨文件、可抵御进程/系统崩溃的数据库事务。MCP 取消会在保存前发出取消信号，已经进入文件替换的批次允许完成，不会强杀写入进程。初始数据必须仍可解析并建立索引，才能按记录定位；字段约束错误可通过修改修复。

@@ -19,7 +19,7 @@ Luban 为 AI Agent / IDE 提供多层能力，可按需组合：
 | 程序 | 目录（示例工程构建后） | 用途 |
 |------|------------------------|------|
 | `Luban` | `luban_examples/Tools/Luban` | 主生成器（代码 / 数据） |
-| `Luban.Agent` | `luban_examples/Tools/Luban.Agent` | Agent / 脚本只读查询与校验 |
+| `Luban.Agent` | `luban_examples/Tools/Luban.Agent` | 查询、校验、预览与文本记录修改 |
 | `Luban.Mcp` | `luban_examples/Tools/Luban.Mcp` | MCP Server（进程外调 Agent + 主 CLI） |
 
 ## 原则

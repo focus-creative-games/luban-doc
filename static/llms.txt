@@ -24,6 +24,7 @@ Examples: https://github.com/focus-creative-games/luban_examples
 - Skills guide: /docs/ai/skills
 - Agent CLI (validate / queries / sources / profiles): /docs/ai/agent-cli
 - Semantic diff, reverse references, in-memory previews: /docs/ai/workflows
+- Record-level text source writes (edit / edit_records), dry-run and file guards: /docs/ai/workflows#文本数据源的记录级修改
 - MCP server: /docs/ai/mcp
 - schema-json + errorFormat: /docs/ai/schema-json
 

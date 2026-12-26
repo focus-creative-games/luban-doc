@@ -124,10 +124,13 @@ profile 还支持 `schemaCollector`、`pipeline`、`timeZone`、`outputTables`�
 | `snapshot` / `diff` | 导出解析快照 / 与 `--baseline` 快照比较 |
 | `references` | 查询显式 ref 的传入引用 |
 | `preview` | 在内存中预览并校验变更 |
+| `edit` | 校验后写回文本数据源的记录；支持 `--dryRun` |
 
 校验报告字段、执行清单和必需检查见 [结构化诊断](./schema-json)。Schema-only 命令不会声称已完成数据校验；若共用 profile 要求 `ref` 等数据检查，此类调用会失败，可用 `options.requiredChecks: []` 明确清空本次要求。
 
 Diff、引用与预览的请求格式见 [Agent 变更工作流](./workflows)。数据已经成功加载但约束校验失败时，查询仍可返回 `result`，同时 `ok=false`、退出码为 1，供 Agent 定位和修复问题。
+
+文本记录写回使用 `edit --changesFile edits.json`；JSON/YAML/XML/CSV/TSV 的支持范围、目标文件选择、文件版本保护和回滚状态见 [记录级修改](./workflows#文本数据源的记录级修改)。它会保存源文件，与只在内存中操作的 `preview` 分开。`capabilities.recordEditing` 公布支持的格式和操作。
 
 ## 退出码
 
