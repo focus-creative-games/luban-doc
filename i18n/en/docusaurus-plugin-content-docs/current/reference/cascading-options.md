@@ -38,6 +38,8 @@ Built-in modules commonly use the following (plugins may add more; follow runtim
 | `{dataTarget}.fileExt` | Output data file extension | Extension | `-x bin.fileExt=bytes` |
 | `{codeTarget\|dataTarget}.fileEncoding` | Output file encoding | e.g. `gb2312`, `utf-8` | `-x lua.fileEncoding=gb2312` |
 | `forceLoadDatas` | Load data even without dataTarget (same as `-f`) | `1`/`true` | `-x forceLoadDatas=1` |
+| `validation.requiredChecks` | Checks that must reach passed | Comma-separated; unknown/inapplicable/skipped/blocked checks fail | `-x validation.requiredChecks=type,index,ref,path` |
+| `validation.maxDiagnostics` | Structured diagnostic detail limit | Positive integer, default 1000; counts remain complete | `-x validation.maxDiagnostics=500` |
 | `rust-bin.runtimeCratePath` | Path to the `luban_lib` crate directory for `rust-bin` | Defaults to `../../luban_lib`. Cargo resolves relative paths from the directory containing the generated crate’s `Cargo.toml`. | `-x rust-bin.runtimeCratePath=../../../luban_lib` |
 | `lubanGoModule` | Go module path for generated code | Go module name | `-x lubanGoModule=demo/luban` |
 

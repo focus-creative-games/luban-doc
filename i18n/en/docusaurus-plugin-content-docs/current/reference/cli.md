@@ -14,7 +14,7 @@ dotnet <path_of_Luban.dll> [args]
 |------|------|------|------|
 | `-s, --schemaCollector` | No | default | Schema collector name |
 | `--conf` | Yes | | luban.conf |
-| `-t, --target` | Yes | | Export target |
+| `-t, --target` | Conditional | Profile target | May also be supplied by profile/structured settings |
 | `-c, --codeTarget` | No | | Can be repeated |
 | `-d, --dataTarget` | No | | Can be repeated |
 | `-p, --pipeline` | No | default | Pipeline name |
@@ -27,6 +27,11 @@ dotnet <path_of_Luban.dll> [args]
 | `--customTemplateDir` | No | | Custom template directory |
 | `--strict` | No | false | Fail when validation fails (exit code 1) |
 | `--locale` | No | system UI language | Locale for error/warning messages: `en` / `zh` (also accepts `zh-CN`, `en-US`, etc.) |
+| `--errorFormat` | No | text | Structured `json` reports go to stderr on success and failure |
+| `--profile` | No | | Named execution settings from luban.conf |
+| `--optionsJson` | No | | Structured profile overrides; see [Agent CLI](../ai/agent-cli) |
+| `--requireChecks` | No | | Comma-separated checks that must reach passed |
+| `--maxDiagnostics` | No | 1000 | Positive detail limit; full failure counts remain available |
 | `-x, --xargs` | No | | Extra options; see [Cascading options xargs table](./cascading-options) |
 | `-l, --logConfig` | No | nlog.xml | |
 | `-w, --watchDir` | No | | Watch directories and regenerate |

@@ -42,8 +42,8 @@ dotnet build src/Luban.Mcp/Luban.Mcp.csproj -c Release -o <out>/Luban.Mcp
 
 | 变量 | 含义 |
 |------|------|
-| `LUBAN_AGENT_DLL` | `Luban.Agent.dll`（ListTables / GetSchema / Describe / Validate） |
-| `LUBAN_DLL` | `Luban.dll`（Generate） |
+| `LUBAN_AGENT_DLL` | `Luban.Agent.dll`（查询、定位、校验、Diff、引用和预览） |
+| `LUBAN_DLL` | `Luban.dll`（生成） |
 | `LUBAN_DOC` | `luban-doc/docs`（SearchDocs） |
 
 ## Cursor 配置示例
@@ -72,8 +72,51 @@ dotnet build src/Luban.Mcp/Luban.Mcp.csproj -c Release -o <out>/Luban.Mcp
 
 | Tool | 后端 |
 |------|------|
-| `ListTables` / `GetSchema` / `Describe` / `Validate` | Luban.Agent |
-| `Generate` | Luban.dll（默认加 `--errorFormat json`） |
-| `SearchDocs` | 本地 markdown |
+| `list_tables` / `get_schema` / `describe` | 解析后的 Schema，包含类型树、校验器和引用目标 |
+| `query_data` / `locate_source` | 按键/条件查询有效数据、定位原始字段 |
+| `list_profiles` / `validate` | 命名设置与完整校验证据 |
+| `create_snapshot` / `semantic_diff` | 解析快照与语义差异 |
+| `find_references` / `preview_changes` | 引用反查、内存变更预览 |
+| `generate_configured` | 结构化设置或 profile 生成，默认 strict |
+| `generate` | 保留的命令行字符串兼容入口 |
+| `search_docs` | 本地 markdown |
 
-详见 [Agent CLI](./agent-cli)。
+上述名称是 MCP 实际公布的工具名。结构化工具的 `options` 可包含 target、表列表、tags、variants、时区、xargs、requiredChecks、maxDiagnostics 等；`profile` 选择配置中的命名设置。未指定 profile/target 时默认使用 `all`，指定 profile 后保留其中的 target，除非调用者显式覆盖。
+
+## 结构化调用
+
+`query_data` 示例参数：
+
+```json
+{
+  "conf": "/project/luban.conf",
+  "profile": "ci",
+  "options": { "variants": { "default": "en" } },
+  "query": {
+    "table": "TbItem",
+    "key": 1001,
+    "fields": ["/id", "/name"],
+    "limit": 100
+  }
+}
+```
+
+`preview_changes` 接受结构化操作数组：
+
+```json
+{
+  "conf": "/project/luban.conf",
+  "profile": "ci",
+  "changes": [
+    { "table": "TbItem", "key": 1001, "path": "/price", "value": 50, "checkExpected": true, "expected": 30 }
+  ]
+}
+```
+
+`generate_configured` 使用 `options.codeTargets`、`dataTargets`、`outputCodeDir`、`outputDataDir`，无须手动拼命令字符串。profile/结构化资源及输出路径相对于 `luban.conf`；字典按键合并，列表替换，显式空数组可清空继承的设置。
+
+参数对象和数组直接通过 `tools/list` 的 JSON Schema 公布，Agent 请求通过 UTF-8 标准输入传递。`validate.extraArgs` 保留兼容，但不能和结构化 options/profile 同时使用。取消 MCP 调用会停止子进程树。
+
+结果把后端 JSON 放入 `report`；外层 `ok` 同时尊重进程退出码与 `report.ok`。已有结构化报告时不重复返回完整 stdout；日志回退有长度上限并披露截断。应继续检查 `validation` 和业务结果中的跳过、受阻、分页、截断及分析完成标记。
+
+查询/参数详情见 [Agent CLI](./agent-cli)，差异与预览语义见 [变更工作流](./workflows)。

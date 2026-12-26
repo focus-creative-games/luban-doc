@@ -10,7 +10,7 @@ Luban 为 AI Agent / IDE 提供多层能力，可按需组合：
 |----|------|------|
 | Skills | 教 Agent 正确加表、改 schema、排错 | [官方 Skills](./skills) |
 | 速查 / llms.txt | 短上下文与站点索引 | [速查](./cheat-sheet)、站点根 `/llms.txt` |
-| Luban.Agent | 校验 / 查 schema / list / describe（JSON stdout） | [Agent CLI](./agent-cli) |
+| Luban.Agent | 校验、数据/Schema 查询、定位、引用、Diff 和预览（JSON stdout） | [Agent CLI](./agent-cli)、[变更工作流](./workflows) |
 | schema-json + errorFormat | 主生成器侧机器可读输出 | [schema-json](./schema-json) |
 | MCP | IDE 里调工具 + 搜文档 | [Luban MCP](./mcp) |
 
@@ -27,6 +27,7 @@ Luban 为 AI Agent / IDE 提供多层能力，可按需组合：
 - **Schema 是契约**：数据不符合应报错，不要让 AI 为了「生成成功」擅自改定义。
 - **先读工程约定**：项目内 `AGENTS.md` / `.cursor/rules` 优先于通用习惯。
 - **发布用 `--strict`**；生成排错用主 CLI `--errorFormat json`；查询/校验优先用 `Luban.Agent`。
+- **明确检查要求**：用命名 profile 和 `requiredChecks` 保证资源、文本等检查实际执行；读取检查清单中的跳过、受阻及截断信息。
 
 ## 快速开始
 

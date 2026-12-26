@@ -177,6 +177,7 @@ const sidebars = {
         'ai/skills',
         'ai/agent-cli',
         'ai/schema-json',
+        'ai/workflows',
         'ai/mcp',
       ],
     },

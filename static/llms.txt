@@ -22,7 +22,8 @@ Examples: https://github.com/focus-creative-games/luban_examples
 - Overview: /docs/ai/overview
 - Cheat sheet: /docs/ai/cheat-sheet
 - Skills guide: /docs/ai/skills
-- Agent CLI (validate / schema / list / describe): /docs/ai/agent-cli
+- Agent CLI (validate / queries / sources / profiles): /docs/ai/agent-cli
+- Semantic diff, reverse references, in-memory previews: /docs/ai/workflows
 - MCP server: /docs/ai/mcp
 - schema-json + errorFormat: /docs/ai/schema-json
 
