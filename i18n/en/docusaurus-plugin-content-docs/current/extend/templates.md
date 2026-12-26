@@ -26,5 +26,5 @@ To override a language, copy the corresponding `bean.sbn` / `table.sbn` / `table
 
 ## Related links
 
-- [Plugin projects](./plugins)
+- [Adding a source module](./modules)
 - [Code style](../runtime/code-style)

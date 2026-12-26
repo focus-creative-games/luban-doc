@@ -135,12 +135,12 @@ const sidebars = {
         type: 'generated-index',
         slug: '/extend',
         title: '扩展 Luban',
-        description: '二次开发：扩展点、模板、插件项目。',
+        description: '二次开发：扩展点、模板、源码模块。',
       },
       items: [
         'extend/overview',
         'extend/templates',
-        'extend/plugins',
+        'extend/modules',
       ],
     },
     {

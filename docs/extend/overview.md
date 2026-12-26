@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # 扩展点概览
 
-Luban 用插件式扩展点工作。二次开发时优先**新增扩展程序集**，而不是改 Core 打补丁。
+可以直接修改已有模块，也可以新增源码项目，并将它加入内置模块清单。
 
 ## 扩展点地图
 
@@ -21,14 +21,14 @@ Luban 用插件式扩展点工作。二次开发时优先**新增扩展程序集
 | OutputSaver | 输出到哪里 |
 | TextProvider | 本地化文本源 |
 
-启动时会扫描带注册标记的 `Luban*.dll`（见源码 SimpleLauncher）。
+首次创建会话时，Luban 仅扫描 Core 和编译时列出的程序集，按类上的特性注册 Behaviour 和 SchemaLoader。
 
 ## 嵌入调用
 
-也可在自己的工具里引用 Luban.Core，构造 Pipeline 运行，而不走命令行。
+嵌入式宿主可导入 `src/Luban.Modules.props`，通过 `RunSession.Create` 创建会话后运行管线。
 
 ## 相关链接
 
 - [自定义模板](./templates)
-- [插件项目](./plugins)
+- [新增源码模块](./modules)
 - [管线概览](../concepts/pipeline)

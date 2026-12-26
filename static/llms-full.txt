@@ -45,7 +45,7 @@ This file expands llms.txt with more pages useful for retrieval.
 - /docs/quality/l10n
 - /docs/extend/overview
 - /docs/extend/templates
-- /docs/extend/plugins
+- /docs/extend/modules
 
 ## Designer
 

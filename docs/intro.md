@@ -23,7 +23,7 @@ Luban 是面向游戏项目的**配置解决方案**：用统一的类型系统�
 - **多端导出**：groups / targets 控制客户端、服务器、编辑器各自拿到什么
 - **校验**：引用、范围、资源路径等，尽量在生成期发现错误
 - **多语言与多格式**：C# / Java / Go / Lua / TS…；bin / json / protobuf…
-- **可扩展**：Loader、Validator、CodeTarget、DataTarget、Pipeline 均可插件化
+- **可扩展**：Loader、Validator、CodeTarget、DataTarget、Pipeline 均可通过源码模块扩展
 
 完整能力清单见 [Luban 能力清单](./reference/features)。
 

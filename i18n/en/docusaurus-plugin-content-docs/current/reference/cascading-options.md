@@ -10,7 +10,7 @@ Standard CLI flags: [CLI reference](./cli). Everyday examples: [Common CLI](../r
 
 ## Full xargs table
 
-Built-in modules commonly use the following (plugins may add more; follow runtime hints):
+Built-in modules commonly use the following (custom modules may add more; follow runtime hints):
 
 | Option | Description | Values / notes | Example |
 |------|------|---------------|------|
@@ -77,7 +77,7 @@ dotnet Luban.dll -t all -f --conf luban.conf -x outputSaver=null
 | Name | Notes |
 |------|------|
 | `default` (schemaCollector) | `DefaultSchemaCollector`, legacy-compatible definition format |
-| `default` (pipeline) | `DefaultPipeline`; custom pipeline plugins supported |
+| `default` (pipeline) | `DefaultPipeline`; custom pipelines can be added in source |
 
 Set via `-s` / `-p`; see [CLI reference](./cli).
 

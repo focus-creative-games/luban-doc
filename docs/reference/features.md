@@ -138,7 +138,7 @@ Luban 内置的完整特性一览。各专题的用法细节见对应章节链�
 
 ## 可扩展架构
 
-Loader、Validator、CodeTarget、DataTarget、Pipeline、SchemaCollector 等均可插件化。详见 [扩展概览](../extend/overview)。
+Loader、Validator、CodeTarget、DataTarget、Pipeline、SchemaCollector 等均可通过源码模块扩展。详见 [扩展概览](../extend/overview)。
 
 ## 相关链接
 

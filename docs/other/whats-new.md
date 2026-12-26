@@ -37,11 +37,11 @@ dotnet Luban.dll ... --strict
 5.x 将原先散落的 `Exception` / 裸字符串报错收敛为 **`LubanException` + `MessageCatalog`**（内置 `en` / `zh`）。
 
 - 脚本若依赖**精确匹配英文错误字符串**，可能需要改为匹配错误码 / `--errorFormat json` 输出。
-- 二次开发插件若直接 `throw new Exception(...)` 仍可运行，但推荐改为 `LubanException`，以便走统一本地化与 JSON 诊断。
+- 自定义模块若直接 `throw new Exception(...)` 仍可运行，但推荐改为 `LubanException`，以便走统一本地化与 JSON 诊断。
 
 ### 嵌入式宿主（非 CLI）
 
-自定义宿主通过显式的 `RunSession` 创建管线并读取诊断：
+自定义宿主导入 `src/Luban.Modules.props`，通过显式的 `RunSession` 创建管线并读取诊断：
 
 ```csharp
 var session = RunSession.Create(options);
@@ -51,9 +51,9 @@ pipeline.Run(arguments);
 var report = session.Validation.Report();
 ```
 
-旧的环境式 scope、静态 Manager 入口以及当前生成目标已移除。插件通过构造函数接收所需依赖；
+旧的环境式 scope、静态 Manager 入口以及当前生成目标已移除。模块通过构造函数接收所需依赖；
 校验规则从传入的 `DataValidatorContext` 获取数据、记录和字段位置。生成目标绑定各自的
-`CodeTargetContext`，数据目标绑定数据集与选项。无依赖的无参插件仍可使用，依赖旧静态入口的插件需要迁移。
+`CodeTargetContext`，数据目标绑定数据集与选项。依赖旧静态入口的模块需要迁移。
 CLI 的参数、JSON 报告和生成结果保持原有约定。源码迁移细节见 `Luban.Core/Pipeline/README.md`。
 
 ## 新增能力
@@ -93,7 +93,7 @@ AI 接入统一通过 Agent CLI。`help`、`request-schema`、`response-schema` 
 
 - 使用显式 **`RunSession`** 组装执行依赖，构造 `GenerationContext` 不再修改隐藏的当前环境。
 - **多个生成目标可并行**；每个目标持有自己的类型映射、命名和模板上下文。
-- `Luban.Tests` 覆盖并发执行、目标隔离、插件注入、记录上下文和预览前后状态不变。
+- `Luban.Tests` 覆盖并发执行、目标隔离、模块依赖注入、记录上下文和预览前后状态不变。
 
 二次开发若依赖「全局单例 Manager」或「code target 一定串行」，请按上节宿主说明调整。
 

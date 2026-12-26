@@ -23,7 +23,7 @@ LoadSchema → Compile(DefAssembly) → (可选) LoadDatas + Validate
 | 生成数据 | 各 `-d` DataTarget（如 json） |
 | 保存 | 默认写本地目录；可清理输出目录 |
 
-扩展时，上述环节大多对应可替换的插件点，见 [扩展概览](../extend/overview)。
+扩展时，上述环节大多对应可替换的模块，见 [扩展概览](../extend/overview)。
 
 ## 和心智模型的对应
 
@@ -38,7 +38,7 @@ LoadSchema → Compile(DefAssembly) → (可选) LoadDatas + Validate
 
 - **类型系统是核心**：先有完备类型，再谈多数据源与多导出格式。
 - **Schema 与 Data 分离**：Excel 是数据（及可选的 schema 视图），不是唯一真相源。
-- **二次开发**：优先加插件，而不是改核心特例。
+- **二次开发**：修改已有源码或[新增源码模块](../extend/modules)。
 
 更完整的设计叙述见历史文档中的「设计哲学」思路；上手阶段不必先读完。
 

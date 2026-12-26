@@ -23,7 +23,7 @@ LoadSchema → Compile(DefAssembly) → (optional) LoadDatas + Validate
 | Generate data | Each `-d` DataTarget (e.g. json) |
 | Save | Write local directories by default; may clean output directories |
 
-When extending, most of the above map to replaceable plugin points—see [Extend overview](../extend/overview).
+When extending, most of the above map to replaceable modules—see [Extend overview](../extend/overview).
 
 ## Mapping to the mental model
 
@@ -38,7 +38,7 @@ When extending, most of the above map to replaceable plugin points—see [Extend
 
 - **The type system is the core**: complete types first, then multiple data sources and export formats.
 - **Schema and Data are separate**: Excel is data (and an optional schema view), not the sole source of truth.
-- **Extending**: prefer plugins over special-casing the core.
+- **Extending**: edit an existing module or [add a source project](../extend/modules).
 
 A fuller design narrative appears as “design philosophy” in historical docs; you do not need to finish that before getting started.
 

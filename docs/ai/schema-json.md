@@ -91,4 +91,4 @@ dotnet Luban.Agent.dll validate --conf luban.conf -t all \
 
 `maxDiagnostics` 默认 1000，必须为正数。超过上限仍继续计数，`totalDiagnostics`、`omittedDiagnostics`、`truncated` 明确披露截断；保留项按表、键、字段等信息确定排序。JSON/Excel 单文件解析仍可能在首个坏行停止，其他已运行文件的可用异常会被收集，后续检查保持受阻。
 
-自定义校验器应通过 `DataValidatorContext.Fail` 上报详情；旧的 `LogValidatorFail` 会产生通用自定义规则错误，无法从插件单独写入的日志恢复完整值和消息。
+自定义校验器应通过 `DataValidatorContext.Fail` 上报详情；仅写入日志无法为结构化诊断提供完整的值和消息。

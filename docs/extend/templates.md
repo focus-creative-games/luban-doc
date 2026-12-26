@@ -26,5 +26,5 @@ sidebar_position: 2
 
 ## 相关链接
 
-- [插件项目](./plugins)
+- [新增源码模块](./modules)
 - [代码风格](../runtime/code-style)

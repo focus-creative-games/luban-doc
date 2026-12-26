@@ -10,7 +10,7 @@ Pipeline 中各模块的扩展参数统一通过 `-x key=value`（`--xargs`）�
 
 ## xargs 全表
 
-内置模块常用参数如下（插件模块可能还有额外 xargs，以实际报错提示为准）：
+内置模块常用参数如下（自定义模块可能还有额外 xargs，以实际报错提示为准）：
 
 | 参数 | 描述 | 可用值 / 说明 | 示例 |
 |------|------|---------------|------|
@@ -77,7 +77,7 @@ dotnet Luban.dll -t all -f --conf luban.conf -x outputSaver=null
 | 名称 | 说明 |
 |------|------|
 | `default`（schemaCollector） | `DefaultSchemaCollector`，与旧版相似的定义格式 |
-| `default`（pipeline） | `DefaultPipeline`；可自定义 Pipeline 插件 |
+| `default`（pipeline） | `DefaultPipeline`；可在源码中自定义 Pipeline |
 
 通过 `-s` / `-p` 指定；见 [CLI 全参数](./cli)。
 

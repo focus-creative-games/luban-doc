@@ -133,7 +133,7 @@ Samples: [luban_examples](https://github.com/focus-creative-games/luban_examples
 
 ## Extensible architecture
 
-Loaders, validators, CodeTarget, DataTarget, Pipeline, SchemaCollector, etc. are plugin-friendly. See [Extend overview](../extend/overview).
+Loaders, validators, CodeTarget, DataTarget, Pipeline, SchemaCollector, etc. can be extended in source. See [Extend overview](../extend/overview).
 
 ## Related links
 
