@@ -15,7 +15,7 @@ sidebar_position: 1
 | 破坏性 | `--validationFailAsError` → `--strict` |
 | 诊断 | 统一 `LubanException` + 中英消息目录；`--locale`；`--errorFormat json` |
 | AI | 官方 Skills、`schema-json`、`Luban.Agent` |
-| 架构 | `PipelineScope`（按次运行的 ambient 上下文，支持并发 code target） |
+| 架构 | `RunSession`（显式执行依赖，独立候选校验，支持并发生成目标） |
 | 版本号 | 主版本升至 **5.0.0** |
 
 ## 破坏性变更 / 迁移
@@ -41,10 +41,20 @@ dotnet Luban.dll ... --strict
 
 ### 嵌入式宿主（非 CLI）
 
-若你的工具直接调用 `SimpleLauncher` / 各 `*Manager.Ins`：
+自定义宿主通过显式的 `RunSession` 创建管线并读取诊断：
 
-- 5.x 要求存在活动的 **`PipelineScope`**（`Create` + `Enter`），否则访问 `Manager.Ins` / `EnvManager.Current` / `GenerationContext.Current` 会抛错。
-- CLI（`Luban` / `Luban.Agent`）已处理好；自定义宿主需参考主 `Program` 或 `PipelineScope` 用法。
+```csharp
+var session = RunSession.Create(options);
+session.Config = config;
+var pipeline = session.Pipelines.CreatePipeline("default", session);
+pipeline.Run(arguments);
+var report = session.Validation.Report();
+```
+
+旧的环境式 scope、静态 Manager 入口以及当前生成目标已移除。插件通过构造函数接收所需依赖；
+校验规则从传入的 `DataValidatorContext` 获取数据、记录和字段位置。生成目标绑定各自的
+`CodeTargetContext`，数据目标绑定数据集与选项。无依赖的无参插件仍可使用，依赖旧静态入口的插件需要迁移。
+CLI 的参数、JSON 报告和生成结果保持原有约定。源码迁移细节见 `Luban.Core/Pipeline/README.md`。
 
 ## 新增能力
 
@@ -81,9 +91,9 @@ AI 接入统一通过 Agent CLI。`help`、`request-schema`、`response-schema` 
 
 ## 架构改进（对多数用户透明）
 
-- 引入 **`PipelineScope`**：用 `AsyncLocal` 承载一次 Pipeline 运行的 Manager / Env / `GenerationContext`，替代进程级可变单例。
-- **多个 code target 可并行**（`DefaultPipeline` 每个 code target 一个 `Task.Run`）；`CurrentCodeTarget` 亦为按异步流隔离。
-- 新增单元测试项目 `Luban.Tests`（含 Scope 隔离用例）。
+- 使用显式 **`RunSession`** 组装执行依赖，构造 `GenerationContext` 不再修改隐藏的当前环境。
+- **多个生成目标可并行**；每个目标持有自己的类型映射、命名和模板上下文。
+- `Luban.Tests` 覆盖并发执行、目标隔离、插件注入、记录上下文和预览前后状态不变。
 
 二次开发若依赖「全局单例 Manager」或「code target 一定串行」，请按上节宿主说明调整。
 
@@ -96,7 +106,7 @@ AI 接入统一通过 Agent CLI。`help`、`request-schema`、`response-schema` 
 | Commit | 摘要 |
 |--------|------|
 | `4576423` | `LubanException` + 消息本地化；`--strict` / `--locale` |
-| `405c5a2` | `PipelineScope`；并发 code target |
+| `405c5a2` | 并发 code target（执行依赖现已改为显式传入） |
 | `a8f527f` | 版本号 5.0.0 |
 | `7ff057f` | 模板缩进规范化 |
 | `d7cf6ee` | Skills、`schema-json`、`--errorFormat json` |

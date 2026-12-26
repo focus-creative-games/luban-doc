@@ -78,7 +78,7 @@ See [Agent CLI](./agent-cli) and [structured diagnostics](./schema-json).
 
 ## Record writes to text inputs
 
-`RecordEditor.Begin(args)` opts a `PipelineScope` into source snapshots before schema and
+`RecordEditor.Begin(args, session.SourceFiles)` enables explicit source snapshots before schema and
 data loading. The loader reads each input from the captured bytes and records its file,
 loader format, input selector and original, unfiltered record ordinal. Snapshots/queries
 expose this address as `origin`. Ignored/tag-filtered rows never change these addresses.
@@ -149,3 +149,5 @@ dotnet Luban.Agent.dll edit --conf luban.conf --profile ci --changesFile edits.j
 Use structured stdin requests with `edits` and optional `editOptions`.
 A normal call saves; set `editOptions.dryRun: true` to validate and plan without saving.
 See [Agent CLI](./agent-cli#record-writes-to-text-inputs) for structured requests.
+
+Candidate parsing/validation uses a child session with independent diagnostics and source overlays; the original dataset and validation report remain unchanged.
